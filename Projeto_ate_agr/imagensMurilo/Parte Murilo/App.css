@@ -1,0 +1,555 @@
+.mapPinMarker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: #ffde59;
+    color: var(--black);
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    font-size: 1.1rem;
+    box-shadow: 3px 3px 0px var(--black);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.mapPin:hover .mapPinMarker,
+.mapPin.active .mapPinMarker {
+    background-color: var(--ink);
+    color: var(--white);
+    border-color: var(--white);
+    transform: scale(1.25);
+}
+
+.mapPinTooltip {
+    margin-top: 4px;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border: 2px solid #ffffff;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.7);
+}
+
+.gridLocations {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.8rem;
+    padding: 2.5rem;
+    width: 80%;
+    align-content: start;
+}
+
+.itemLocation {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--light-gray);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    overflow: visible;
+}
+
+.itemLocation:nth-child(3n + 1) { transform: rotate(0.7deg); }
+.itemLocation:nth-child(3n + 2) { transform: rotate(-0.6deg); }
+.itemLocation:nth-child(3n + 3) { transform: rotate(0.4deg); }
+
+.itemLocation:hover {
+    transform: rotate(0deg) scale(1.03);
+    border-color: var(--headspace-purple);
+    box-shadow: 8px 8px 0px var(--headspace-purple);
+    z-index: 5;
+}
+
+.itemLocation::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: -28px;
+    width: 4.5rem;
+    height: 4.5rem;
+    background-image: url('/hoverHand.gif');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+.itemLocation:hover::before {
+    opacity: 1;
+    transform: translateX(4px);
+}
+
+.locationThumbBox {
+    width: 100%;
+    height: 190px;
+    background-color: var(--black);
+    border-bottom: 3px solid var(--ink);
+    overflow: hidden;
+}
+
+.locationThumbBox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.itemLocation:hover .locationThumbBox img {
+    transform: scale(1.06);
+}
+
+.itemLocationContent {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex: 1;
+}
+
+.locationHeaderRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.locationHeaderRow h2 {
+    font-family: 'Courier New', monospace;
+    font-size: 1.35rem;
+    color: var(--ink);
+    margin: 0;
+}
+
+.locationWorldBadge {
+    background-color: var(--ink);
+    color: var(--white);
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.itemLocationContent p {
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+}
+
+.locationClickHint {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--headspace-purple);
+}
+
+.locationModalWindow {
+    background-color: var(--paper);
+    border: 4px solid var(--ink);
+    box-shadow: 12px 12px 0px var(--ink);
+    width: 92%;
+    max-width: 860px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalPop 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.locationModalWindow .windowCloseBtn {
+    z-index: 20;
+    border: 2px solid var(--white);
+}
+
+.locationModalBanner {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background-color: var(--black);
+    border-bottom: 4px solid var(--ink);
+    flex-shrink: 0;
+}
+
+.locationModalBanner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.locationModalTitleOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 1.8rem 1.2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 15%, transparent 100%);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
+.locationModalTitleOverlay h2 {
+    font-family: 'Courier New', monospace;
+    font-size: 2.1rem;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0px var(--black);
+}
+
+.locationStatsGrid {
+    margin: 1.5rem 1.8rem 0;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.locationModalBody {
+    padding: 1.5rem 1.8rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--ink);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.locationModalBody h3,
+.locationCuriosities h4 {
+    font-family: 'Courier New', monospace;
+    border-bottom: 2px dashed var(--ink);
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.locationCuriosities ul {
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.locationSpoilerWrapper {
+    margin-top: 0.5rem;
+}
+
+.locationSpoilerWrapper .btnContainer {
+    margin-left: 0;
+}
+
+.locationModalSpoiler {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+    .charactersCatalog {
+        flex-direction: column;
+    }
+    .sidebarCharacters {
+        width: 100%;
+        min-height: auto;
+        max-height: none;
+        position: static;
+    }
+    .gridLocations {
+        width: 100%;
+        padding: 1.5rem;
+    }
+    .locationModalBanner {
+        height: 210px;
+    }
+}
+
+.mapMain {
+    width: 100%;
+    min-height: calc(100vh - 111px);
+    background-color: var(--bg);
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.mapHeaderSection {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.mapHeaderSection h1 {
+    font-family: 'Courier New', monospace;
+    font-size: 2.2rem;
+    color: var(--ink);
+    font-weight: bold;
+}
+
+.mapHeaderSection p {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+}
+
+.filterButtons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.filterButton {
+    background-color: var(--paper);
+    border: 3px solid var(--ink);
+    padding: 0.5rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 4px 4px 0px var(--ink);
+    transition: all 0.15s ease;
+}
+
+.filterButton:hover,
+.filterButton.active {
+    background-color: var(--ink);
+    color: var(--white);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--black);
+}
+
+.mapWorkspace {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.mapViewerCard {
+    flex: 2;
+    background-color: var(--paper);
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0px var(--ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mapToolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.2rem;
+    background-color: var(--light-gray, #e0e0e0);
+    border-bottom: 3px solid var(--ink);
+    font-family: 'Courier New', monospace;
+}
+
+.mapHintText {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--ink);
+}
+
+.mapZoomControls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mapZoomBtn {
+    padding: 0.2rem 0.65rem;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    background-color: var(--paper);
+    border: 2px solid var(--ink);
+    cursor: pointer;
+}
+
+.mapZoomBtn:hover:not(:disabled) {
+    background-color: var(--ink);
+    color: var(--white);
+}
+
+.mapZoomBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.mapZoomLevel {
+    font-weight: bold;
+    font-size: 0.9rem;
+    min-width: 45px;
+    text-align: center;
+}
+
+.mapViewport {
+    width: 100%;
+    height: 560px;
+    overflow: auto;
+    background-color: var(--black);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mapCanvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    transition: transform 0.25s ease;
+}
+
+.mapBaseImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.mapPin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mapInfoSidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 300px;
+}
+
+.mapDetailBox,
+.mapLocationsListBox {
+    background-color: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.mapDetailBox h2 {
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    color: var(--ink);
+    border-bottom: 2px dashed var(--ink);
+    padding-bottom: 0.4rem;
+}
+
+.mapDetailDesc {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+}
+
+.mapConnections h4 {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+}
+
+.mapConnections ul {
+    padding-left: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.95rem;
+}
+
+.mapLocationsListBox h3 {
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.4rem;
+}
+
+.mapPinList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mapListBtn {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    background-color: var(--light-gray, #f0f0f0);
+    border: 2px solid var(--ink);
+    padding: 0.6rem 0.9rem;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mapListBtn:hover,
+.mapListBtn.active {
+    background-color: var(--ink);
+    color: var(--white);
+    transform: translateX(4px);
+}
+
+.mapListBtn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -3.2rem;
+    transform: translateY(-50%);
+    width: 3.5rem;
+    height: 3.5rem;
+    background-image: url('/hoverHand.gif');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.mapListBtn:hover::before {
+    opacity: 1;
+}
+
+@media (max-width: 960px) {
+    .mapWorkspace {
+        flex-direction: column;
+    }
+    .mapViewerCard,
+    .mapInfoSidebar {
+        width: 100%;
+    }
+    .mapViewport {
+        height: 380px;
+    }
+}
