@@ -8,17 +8,17 @@ itens - Brayan
 missões - Gustavo
 
 projInt2.html
-°Index.html...............*Concluido*
+°Index.html...............*Concluído* - Feito por Murilo e Bruno
 Início:
--História.................*Não Designado* 
--Rotas....................*Não Designado*
--Missões..................*Sendo Realizado*
+-História.................*Em Processo* - Por Bruno
+-Rotas....................*Não Designado* - Por Marco
+-Missões..................*Em Processo* - Por Gustavo
 °Progresso ou Acervo:
--Conquista................*Concluido*
--Mapa / Locais............*Sem Notícias*
--Itens....................*Sem Notícias*
--Personagens..............*Concluido*
--Bestiário................*Sendo Realizado*
+-Conquista................*Concluído* - Feito por Bruno
+-Mapa / Locais............*Concluído* - Feito por Murilo 100% autoral
+-Itens....................*Concluído* - Feito por Brayan e Bruno
+-Personagens..............*Concluído* - Feito por Bruno
+-Bestiário................*Sendo Realizado* - Por Marco
 °Extras:
--Mecânicas e batalha......*Não Designado*
--Fórum....................*Não Designado*
+-Mecânicas de batalha......*Não Designado*
+-Fórum....................*Não Designado* - Por Bruno e Gustavo 
