@@ -1,0 +1,31 @@
+const [bestaSelecionada, setBestaSelecionada] = useState(null);
+
+• bestaSelecionada: Guarda os dados do inimigo clicado. Começa como null (vazio), o que significa que ninguém foi clicado ainda e a janela deve ficar fechada.
+• setBestaSelecionada: É o botão que usamos para colocar um inimigo dentro dessa caixinha (ou esvaziá-la de novo).
+
+<div className="card" onClick={() => aoClicar(besta)}>
+adiciona o clik e aciona a besta selecionada dentro da cicha bestaSelecionada
+
+ componente JanelaDetalhes fica o tempo todo observando a caixinha bestaSelecionada
+ function JanelaDetalhes({ besta, aoFechar }) {
+  if (!besta) return null; // Se a caixinha estiver vazia, não desenha nada na tela
+
+  return (
+    <aside className="sidebar-detalhes">
+      <h2>{besta.nome}</h2>
+      {/* ... */}
+    </aside>
+  );
+}
+
+Assim que bestaSelecionada deixa de ser null e passa a ter os dados do Cupcake Bunny, 
+o React automaticamente desenha a janela na tela preenchendo o nome, a foto, o HP e a descrição dele.
+
+ao fechar a memoria e esvasiada e ela fecha
+Quando você clica no botão ✕ Fechar ou no fundo escuro (overlay),
+o setBestaSelecionada(null) é chamado. A caixinha fica vazia de novo,
+e o React faz a janela sumir da tela.
+
+Colocando tudo dentro do array listaBestas e usando .map(),
+você escreve a estrutura do card uma única vez,
+e o React cria todos os 12 automaticamente já conectados com o sistema de clique.
